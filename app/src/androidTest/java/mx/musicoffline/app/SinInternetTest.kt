@@ -35,7 +35,7 @@ class SinInternetTest {
     @After fun restaurar() { shell("svc wifi enable"); shell("svc data enable"); shell("input keyevent KEYCODE_WAKEUP") }
 
     @Test fun lee_un_album_enorme_sin_agotar_memoria() {
-        val l = runBlocking { Archive.search("free music charts archive 2011").last() }
+        val l = Archive.item("freemusiccharts.songs2011", 60)
         log("álbum enorme: ${l.size} canciones")
         assertTrue(l.isNotEmpty())
     }

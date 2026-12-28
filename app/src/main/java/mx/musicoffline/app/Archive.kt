@@ -76,7 +76,7 @@ object Archive {
     private class Archivo(val name: String, val original: String, val format: String, val length: String, val title: String, val artist: String)
 
     /** Lee la ficha por partes, sin cargarla completa, porque algunas pesan varios megas. */
-    private fun item(id: String, max: Int): List<Song> {
+    internal fun item(id: String, max: Int): List<Song> {
         val meta = HashMap<String, String>()
         val best = LinkedHashMap<String, Archivo>()
         val originals = HashMap<String, Archivo>()
