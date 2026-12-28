@@ -1,0 +1,2 @@
+md5sum: /data/data/mx.cuandopago.app/files/pantalla.html: No such file or directory
+cat: /data/data/mx.cuandopago.app/shared_prefs/app.xml: No such file or directory

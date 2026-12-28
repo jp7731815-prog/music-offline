@@ -1,0 +1,46 @@
+Starting: Intent { cmp=mx.trivias.app/mx.misapps.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: mx.trivias.app/mx.misapps.MainActivity
+TotalTime: 596
+WaitTime: 620
+Complete
+12-28 18:17:21.614  1060  1314 D ImsResolver: maybeAddedImsService, packageName: mx.trivias.app
+12-28 18:17:21.622   519   616 V SplashScreenExceptionList: SplashScreen checking exception for package mx.trivias.app (target sdk:35) -> false
+12-28 18:17:21.643   519   616 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=mx.trivias.app/mx.misapps.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-28 18:17:21.643   850   885 V WindowManagerShell: Transition requested: android.os.BinderProxy@d3fa8b TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=mx.trivias.app/mx.misapps.MainActivity } baseActivity=ComponentInfo{mx.trivias.app/mx.misapps.MainActivity} topActivity=ComponentInfo{mx.trivias.app/mx.misapps.MainActivity} origActivity=null realActivity=ComponentInfo{mx.trivias.app/mx.misapps.MainActivity} numActivities=1 lastActiveTime=116463 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@31a3768} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{17b7781 mx.misapps.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-28 18:17:21.646  1060  1060 D CarrierSvcBindHelper: onPackageModified: mx.trivias.app
+12-28 18:17:21.652   852   852 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: mx.trivias.app, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-28 18:17:21.664   519   569 I ActivityManager: Start proc 6539:mx.trivias.app/u0a196 for next-top-activity {mx.trivias.app/mx.misapps.MainActivity}
+12-28 18:17:21.665   519  1953 D CoreBackPreview: Window{1633a08 u0 Splash Screen mx.trivias.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6b20f87, mPriority=0, mIsAnimationCallback=false}
+12-28 18:17:21.702  6539  6539 I mx.trivias.app: Using CollectorTypeCC GC.
+12-28 18:17:21.703  6539  6539 W mx.trivias.app: Unexpected CPU variant for x86: x86_64.
+12-28 18:17:21.703  6539  6539 W mx.trivias.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-28 18:17:21.704  6539  6539 E mx.trivias.app: Not starting debugger since process cannot load the jdwp agent.
+12-28 18:17:21.706  1060  1314 D ImsResolver: maybeAddedImsService, packageName: mx.trivias.app
+12-28 18:17:21.706  1579  1579 I AiAiEcho: AppFetcherImplV2 updateApps package:[mx.trivias.app], userId:[0], reason:[package is added.].
+12-28 18:17:21.759   519   558 V WindowManager: Sent Transition #14 createdAt=12-28 18:17:21.613 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=mx.trivias.app/mx.misapps.MainActivity } baseActivity=ComponentInfo{mx.trivias.app/mx.misapps.MainActivity} topActivity=ComponentInfo{mx.trivias.app/mx.misapps.MainActivity} origActivity=null realActivity=ComponentInfo{mx.trivias.app/mx.misapps.MainActivity} numActivities=1 lastActiveTime=116463 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{6de0dc Task{26eeecc #13 type=standard A=10196:mx.trivias.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{f73f5e5 mx.misapps.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-28 18:17:21.759   519   558 V WindowManager:     info={id=14 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{6de0dc Task{26eeecc #13 type=standard A=10196:mx.trivias.app}}} m=OPEN f=NONE leash=Surface(name=Task=13)/@0xc3ce90a sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0},{WCT{RemoteToken{84b2cab Task{a23963f #12 type=standard A=10195:mx.miservicio.app}}} m=TO_BACK f=NONE leash=Surface(name=Task=12)/@0xcffb68f sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0}]}
+12-28 18:17:21.770  6539  6539 D nativeloader: Configuring clns-6 for other apk /data/app/~~zcL9flvvMTCtHWWQHZZutg==/mx.trivias.app-MK4Io_zY1ETA8ML3Gkk0lA==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~zcL9flvvMTCtHWWQHZZutg==/mx.trivias.app-MK4Io_zY1ETA8ML3Gkk0lA==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/mx.trivias.app
+12-28 18:17:21.787  6539  6539 V GraphicsEnvironment: ANGLE GameManagerService for mx.trivias.app: false
+12-28 18:17:21.787  6539  6539 V GraphicsEnvironment: mx.trivias.app is not listed in per-application setting
+12-28 18:17:21.822  6539  6539 W mx.trivias.app: Entry not found
+12-28 18:17:21.840  1579  1579 I AiAiEcho: AppFetcherImpl onPackageChanged mx.trivias.app.
+12-28 18:17:21.844  1579  2879 I AiAiEcho: AppIndexer Package:[mx.trivias.app] UserProfile:[0] Enabled:[true].
+12-28 18:17:21.846  1579  2879 I AiAiEcho: AppFetcherImplV2 updateApps package:[mx.trivias.app], userId:[0], reason:[package is updated.].
+12-28 18:17:21.850  6539  6563 I cr_VariationsUtils: Failed reading seed file "/data/user/0/mx.trivias.app/app_webview/variations_seed_new"
+12-28 18:17:21.850  6539  6563 I cr_VariationsUtils: Failed reading seed file "/data/user/0/mx.trivias.app/app_webview/variations_seed"
+12-28 18:17:21.888  6539  6568 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-28 18:17:21.892   519   569 I ActivityManager: Start proc 6574:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i5 for  {mx.trivias.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-28 18:17:21.914  6574  6574 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-28 18:17:21.977   519  2753 D CoreBackPreview: Window{82eec75 u0 mx.trivias.app/mx.misapps.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@136726b, mPriority=0, mIsAnimationCallback=false}
+12-28 18:17:22.168  5537  6627 I BlockstoreStorage: Clearing Blockstore Data for package mx.trivias.app [CONTEXT service_id=258 ]
+12-28 18:17:22.196  5474  6632 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) mx.trivias.app
+12-28 18:17:22.200  5474  6637 I FontLog : Package mx.trivias.app has no metadata [CONTEXT service_id=132 ]
+12-28 18:17:22.205   519   558 I ActivityTaskManager: Displayed mx.trivias.app/mx.misapps.MainActivity for user 0: +596ms
+12-28 18:17:22.240   519  2753 W InputManager-JNI: Input channel object '1633a08 Splash Screen mx.trivias.app (client)' was disposed without first being removed with the input manager!
+12-28 18:17:22.240   519  2566 D CoreBackPreview: Window{1633a08 u0 Splash Screen mx.trivias.app EXITING}: Setting back callback null
+12-28 18:17:22.307   519  1736 I ImeTracker: mx.trivias.app:7eedb38: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-28 18:17:22.307   519  1736 I ImeTracker: mx.trivias.app:7eedb38: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-28 18:17:22.363  1514  1514 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=mx.trivias.app fieldId=0 fieldName=null extras=null}, false)
+12-28 18:17:32.301   519   629 D ActivityManager: freezing 6203 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0

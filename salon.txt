@@ -1,0 +1,46 @@
+Starting: Intent { cmp=mx.misalon.app/mx.misapps.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: mx.misalon.app/mx.misapps.MainActivity
+TotalTime: 709
+WaitTime: 735
+Complete
+12-28 18:16:49.328  1060  1314 D ImsResolver: maybeAddedImsService, packageName: mx.misalon.app
+12-28 18:16:49.341  1579  1579 I AiAiEcho: AppFetcherImplV2 updateApps package:[mx.misalon.app], userId:[0], reason:[package is added.].
+12-28 18:16:49.357  1060  1060 D CarrierSvcBindHelper: onPackageModified: mx.misalon.app
+12-28 18:16:49.364   852   852 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: mx.misalon.app, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-28 18:16:49.372   519   916 V SplashScreenExceptionList: SplashScreen checking exception for package mx.misalon.app (target sdk:35) -> false
+12-28 18:16:49.376   850   885 V WindowManagerShell: Transition requested: android.os.BinderProxy@c5df8e TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=mx.misalon.app/mx.misapps.MainActivity } baseActivity=ComponentInfo{mx.misalon.app/mx.misapps.MainActivity} topActivity=ComponentInfo{mx.misalon.app/mx.misapps.MainActivity} origActivity=null realActivity=ComponentInfo{mx.misalon.app/mx.misapps.MainActivity} numActivities=1 lastActiveTime=84199 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@431a3af} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{15c33bc mx.misapps.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-28 18:16:49.393   519   916 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=mx.misalon.app/mx.misapps.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-28 18:16:49.403   519   610 D CoreBackPreview: Window{c18a056 u0 Splash Screen mx.misalon.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9b7cb06, mPriority=0, mIsAnimationCallback=false}
+12-28 18:16:49.403   519   569 I ActivityManager: Start proc 6174:mx.misalon.app/u0a194 for next-top-activity {mx.misalon.app/mx.misapps.MainActivity}
+12-28 18:16:49.414  1579  1579 I AiAiEcho: AppFetcherImpl onPackageChanged mx.misalon.app.
+12-28 18:16:49.418  6174  6174 I mx.misalon.app: Using CollectorTypeCC GC.
+12-28 18:16:49.418  1579  2879 I AiAiEcho: AppIndexer Package:[mx.misalon.app] UserProfile:[0] Enabled:[true].
+12-28 18:16:49.418  1579  2879 I AiAiEcho: AppFetcherImplV2 updateApps package:[mx.misalon.app], userId:[0], reason:[package is updated.].
+12-28 18:16:49.419  6174  6174 W mx.misalon.app: Unexpected CPU variant for x86: x86_64.
+12-28 18:16:49.419  6174  6174 W mx.misalon.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-28 18:16:49.421  6174  6174 E mx.misalon.app: Not starting debugger since process cannot load the jdwp agent.
+12-28 18:16:49.435  1060  1314 D ImsResolver: maybeAddedImsService, packageName: mx.misalon.app
+12-28 18:16:49.490   519   558 V WindowManager: Sent Transition #12 createdAt=12-28 18:16:49.363 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=mx.misalon.app/mx.misapps.MainActivity } baseActivity=ComponentInfo{mx.misalon.app/mx.misapps.MainActivity} topActivity=ComponentInfo{mx.misalon.app/mx.misapps.MainActivity} origActivity=null realActivity=ComponentInfo{mx.misalon.app/mx.misapps.MainActivity} numActivities=1 lastActiveTime=84199 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{44a5ed3 Task{e6062f7 #11 type=standard A=10194:mx.misalon.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{6c0da10 mx.misapps.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-28 18:16:49.490   519   558 V WindowManager:     info={id=12 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{44a5ed3 Task{e6062f7 #11 type=standard A=10194:mx.misalon.app}}} m=OPEN f=NONE leash=Surface(name=Task=11)/@0xd70c90d sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0},{WCT{RemoteToken{62d4579 Task{5f05510 #10 type=standard A=10193:mx.cuandopago.app}}} m=TO_BACK f=NONE leash=Surface(name=Task=10)/@0xd0ce9c3 sb=Rect(0, 0 - 1080, 2280) eb=Rect(0, 0 - 1080, 2280) d=0}]}
+12-28 18:16:49.545  6174  6174 D nativeloader: Configuring clns-6 for other apk /data/app/~~e74LeGtD6Owb7Q6HCszFpA==/mx.misalon.app-Vgvq0PXFx6tJ2qHDvwg4_w==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~e74LeGtD6Owb7Q6HCszFpA==/mx.misalon.app-Vgvq0PXFx6tJ2qHDvwg4_w==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/mx.misalon.app
+12-28 18:16:49.614  6174  6174 V GraphicsEnvironment: ANGLE GameManagerService for mx.misalon.app: false
+12-28 18:16:49.614  6174  6174 V GraphicsEnvironment: mx.misalon.app is not listed in per-application setting
+12-28 18:16:49.631  6174  6174 W mx.misalon.app: Entry not found
+12-28 18:16:49.656  6174  6199 I cr_VariationsUtils: Failed reading seed file "/data/user/0/mx.misalon.app/app_webview/variations_seed_new"
+12-28 18:16:49.656  6174  6199 I cr_VariationsUtils: Failed reading seed file "/data/user/0/mx.misalon.app/app_webview/variations_seed"
+12-28 18:16:49.708   519   569 I ActivityManager: Start proc 6203:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {mx.misalon.app/org.chromium.content.app.SandboxedProcessService0:0}
+12-28 18:16:49.722  6174  6210 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-28 18:16:49.728  6203  6203 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-28 18:16:49.833   519  1878 D CoreBackPreview: Window{ed7b233 u0 mx.misalon.app/mx.misapps.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@44e97f, mPriority=0, mIsAnimationCallback=false}
+12-28 18:16:49.936  5474  5957 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) mx.misalon.app
+12-28 18:16:49.942  5474  6101 I FontLog : Package mx.misalon.app has no metadata [CONTEXT service_id=132 ]
+12-28 18:16:49.983  5537  5945 I BlockstoreStorage: Clearing Blockstore Data for package mx.misalon.app [CONTEXT service_id=258 ]
+12-28 18:16:50.098   519  2756 W InputManager-JNI: Input channel object 'c18a056 Splash Screen mx.misalon.app (client)' was disposed without first being removed with the input manager!
+12-28 18:16:50.099   519  2131 D CoreBackPreview: Window{c18a056 u0 Splash Screen mx.misalon.app EXITING}: Setting back callback null
+12-28 18:16:50.114   519   558 I ActivityTaskManager: Displayed mx.misalon.app/mx.misapps.MainActivity for user 0: +709ms
+12-28 18:16:50.115   519   916 I ImeTracker: mx.misalon.app:4fdb8412: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-28 18:16:50.116   519   916 I ImeTracker: mx.misalon.app:4fdb8412: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-28 18:16:50.205  1514  1514 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=mx.misalon.app fieldId=0 fieldName=null extras=null}, false)
+12-28 18:17:00.121   519   629 D ActivityManager: freezing 3353 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0

@@ -1,0 +1,10 @@
+Broadcasting: Intent { act=android.intent.action.BOOT_COMPLETED flg=0x400020 cmp=mx.miservicio.app/mx.misapps.Avisos }
+Broadcast completed: result=0
+Running job [FORCED]
+                android.title=String (Te toca un servicio nuevo)
+                android.text=String (Alabanza: Domingo, 4 de enero a las 10:00 a. m.)
+                android.bigText=String (Alabanza: Domingo, 4 de enero a las 10:00 a. m.)
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="lista">[[4071150000000,&quot;Te toca: Alabanza&quot;,&quot;Domingo, 4 de enero a las 10:00 a. m. Ensayo antes&quot;],[4071196800000,&quot;Te toca: Alabanza&quot;,&quot;Domingo, 4 de enero a las 10:00 a. m. Ensayo antes&quot;]]</string>
+</map>
