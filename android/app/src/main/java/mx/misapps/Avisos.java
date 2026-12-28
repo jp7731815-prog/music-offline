@@ -39,11 +39,16 @@ public class Avisos extends BroadcastReceiver {
         if (titulo == null) { // se reinició el celular o se actualizó la app
             SharedPreferences p = c.getSharedPreferences("avisos", Context.MODE_PRIVATE);
             programar(c, p.getString("lista", "[]"));
+            String n = Nube.notas(c).getString("conf", "");
+            if (!n.isEmpty()) Nube.poner(c, n);
             return;
         }
+        mostrar(c, titulo, i.getStringExtra("texto"));
+    }
+
+    static void mostrar(Context c, String titulo, String texto) {
         NotificationManager n = c.getSystemService(NotificationManager.class);
         n.createNotificationChannel(new NotificationChannel("avisos", "Recordatorios", NotificationManager.IMPORTANCE_HIGH));
-        String texto = i.getStringExtra("texto");
         PendingIntent abrir = PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP), PendingIntent.FLAG_IMMUTABLE);
         n.notify((titulo + texto).hashCode(), new Notification.Builder(c, "avisos").setSmallIcon(android.R.drawable.ic_popup_reminder)
             .setContentTitle(titulo).setContentText(texto).setStyle(new Notification.BigTextStyle().bigText(texto)).setContentIntent(abrir).setAutoCancel(true).build());

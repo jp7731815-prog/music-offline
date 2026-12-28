@@ -94,7 +94,7 @@ public class MainActivity extends Activity {
         catch (Exception e) { return "No se pudo abrir la app.".getBytes(StandardCharsets.UTF_8); }
     }
 
-    private static byte[] leer(InputStream in) throws Exception {
+    static byte[] leer(InputStream in) throws Exception {
         try (InputStream i = in; ByteArrayOutputStream o = new ByteArrayOutputStream()) {
             byte[] b = new byte[16384];
             for (int n; (n = i.read(b)) > 0; ) { o.write(b, 0, n); if (o.size() > 8000000) throw new Exception("muy grande"); }
@@ -123,6 +123,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void compartir(String t) {
             runOnUiThread(() -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, t), null)));
         }
+        @JavascriptInterface public void nube(String json) { runOnUiThread(() -> Nube.poner(MainActivity.this, json)); }
         @JavascriptInterface public void hablar(String t) { runOnUiThread(() -> decir(t)); }
         @JavascriptInterface public void recordatorios(String json) {
             runOnUiThread(() -> {

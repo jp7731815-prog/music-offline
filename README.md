@@ -10,6 +10,10 @@
 | Animalitos | [Animalitos.apk](https://github.com/jp7731815-prog/music-offline/releases/download/animalitos/Animalitos.apk) | [animalitos/index.html](https://github.com/jp7731815-prog/music-offline/edit/mis-apps/animalitos/index.html) |
 | Juegos de Mesa | [JuegosDeMesa.apk](https://github.com/jp7731815-prog/music-offline/releases/download/juegos/JuegosDeMesa.apk) | [juegos/index.html](https://github.com/jp7731815-prog/music-offline/edit/mis-apps/juegos/index.html) |
 
+## La nube de Mi Servicio
+
+Usa Firebase (proyecto `mi-servicio-fad39`, plan gratis). Los datos de conexión que están en `iglesia/index.html` no son contraseñas: lo que protege el rol son las reglas de `firestore.rules`, que se pegan en Firestore > Reglas. Nunca subas aquí una cuenta de servicio ni contraseñas.
+
 ## Cómo mandar una actualización
 
 1. Abre el enlace de Editar, haz el cambio y toca **Commit changes**.
