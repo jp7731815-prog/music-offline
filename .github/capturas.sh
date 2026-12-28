@@ -21,7 +21,7 @@ tap 'content-desc="Descargar"'; sleep 12
 adb shell input tap $((W/3)) $((H*42/100)); sleep 10; cap 2-sonando
 tap 'text="Descargas"'; sleep 2; cap 3-descargas
 tap 'text="Biblioteca"'; sleep 2; cap 4-biblioteca
-tap 'text="Buscar"'; sleep 2; tap 'text="Canción, artista'; sleep 1; adb shell input text guitarra; sleep 2
+tap 'text="Buscar"'; sleep 2; tap 'text="Canción, artista'; sleep 2; adb shell input text guitarra; sleep 2
 A=$(adb shell getprop ro.build.version.sdk | tr -d '\r'); [ $A -ge 34 ] && K=91 || K=87
 adb shell input tap $((W*91/100)) $((H*K/100)); sleep 15; cap 5-buscar; adb shell dumpsys input_method | grep -o 'mInputShown=[a-z]*' >> salida/toques.txt
 tap 'text="Biblioteca"'; sleep 2; tap 'text="Nueva lista"'; sleep 2; tap 'class="android.widget.EditText"'; sleep 1; adb shell input text Favoritas; sleep 1; tap 'text="Crear"'; sleep 2; tap 'text="Inicio"'; sleep 2; tap 'content-desc="Más opciones"'; sleep 2; tap 'text="Agregar a una lista"'; sleep 2; tap 'text="Favoritas"'; sleep 2; tap 'text="Biblioteca"'; sleep 2; tap 'text="Favoritas"'; sleep 3; cap 6-lista

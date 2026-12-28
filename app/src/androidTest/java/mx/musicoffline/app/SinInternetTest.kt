@@ -34,6 +34,12 @@ class SinInternetTest {
 
     @After fun restaurar() { shell("svc wifi enable"); shell("svc data enable"); shell("input keyevent KEYCODE_WAKEUP") }
 
+    @Test fun lee_un_album_enorme_sin_agotar_memoria() {
+        val l = runBlocking { Archive.search("free music charts archive 2011").last() }
+        log("álbum enorme: ${l.size} canciones")
+        assertTrue(l.isNotEmpty())
+    }
+
     @Test fun suena_sin_internet_y_con_pantalla_apagada() {
         val dao = Db.get(c).songs()
         val found = runBlocking { Archive.search("guitarra").last() }
