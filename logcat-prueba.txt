@@ -1,0 +1,11 @@
+--------- beginning of system
+--------- beginning of main
+12-28 03:32:47.103  6570  6591 I PRUEBA  : álbum enorme: 60 canciones
+12-28 03:32:49.241  6570  6591 I PRUEBA  : resultados de búsqueda: 61
+12-28 03:32:49.241  6570  6591 I PRUEBA  : elegida: Pista 2 / Intérprete desconocido / 62570 ms / http://creativecommons.org/publicdomain/zero/1.0/
+12-28 03:32:50.265  6570  6591 I PRUEBA  : descargada: 1001110 bytes
+12-28 03:32:55.721  6570  6591 I PRUEBA  : internet cortado
+12-28 03:33:06.269  6570  6591 I PRUEBA  : sonando sin internet en 5562 ms
+12-28 03:33:06.270  6570  6591 I PRUEBA  : notificaciones activas: 1
+12-28 03:33:30.549  6570  6591 I PRUEBA  : pantalla apagada: de 9842 a 29849 ms
+12-28 03:33:31.550  6570  6591 I PRUEBA  : TODO BIEN
