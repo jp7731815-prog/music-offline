@@ -23,6 +23,19 @@ prueba apk/Trivias.apk mx.trivias.app trivias
 prueba apk/Animalitos.apk mx.animalitos.app animalitos
 prueba apk/JuegosDeMesa.apk mx.juegosdemesa.app juegos
 
+# ¿Llega un mensaje de Mi Familia con la app cerrada? Se conecta a la copia de Firebase de esta computadora
+prueba apk/MiFamilia.apk mx.mifamilia.app chat
+adb root; sleep 5; adb wait-for-device
+adb shell pm grant mx.mifamilia.app android.permission.POST_NOTIFICATIONS
+CONF=$(node .github/chat-aviso.mjs preparar) || mal=1
+adb shell am force-stop mx.mifamilia.app
+adb shell "am start-foreground-service -n mx.mifamilia.app/mx.misapps.Chat --es conf '$CONF'" > salida/chat-aviso.txt 2>&1
+sleep 15; node .github/chat-aviso.mjs mandar "Ya voy para la casa" >> salida/chat-aviso.txt 2>&1; sleep 8
+adb shell dumpsys notification --noredact | grep -E "android.(title|text)=" >> salida/chat-aviso.txt
+adb logcat -d | grep -E "FATAL|AndroidRuntime|mifamilia|MiFamilia" | tail -40 >> salida/chat-aviso.txt
+adb shell cmd statusbar expand-notifications; sleep 3; adb exec-out screencap -p > salida/chat-aviso.png; adb shell cmd statusbar collapse
+grep -q "Ya voy para la casa" salida/chat-aviso.txt || mal=1
+
 # ¿Llega el recordatorio de Mi Servicio? Se le deja uno para dentro de 20 segundos y se simula reiniciar el celular
 A=mx.miservicio.app
 adb root; sleep 5; adb wait-for-device

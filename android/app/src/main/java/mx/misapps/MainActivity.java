@@ -34,6 +34,8 @@ public class MainActivity extends Activity {
     // Dirección fija y local: de ella dependen los datos guardados, no la cambies.
     private static final String CASA = "https://appassets.androidplatform.net/";
     private static final int GUARDAR = 1, ABRIR = 2;
+    /** Si la app está en pantalla no hace falta avisar. */
+    static volatile boolean enPantalla;
     private WebView web;
     private TextToSpeech voz;
     private boolean vozLista;
@@ -73,7 +75,7 @@ public class MainActivity extends Activity {
             @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> c, FileChooserParams p) {
                 if (archivo != null) archivo.onReceiveValue(null);
                 archivo = c;
-                try { startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"), ABRIR); }
+                try { startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(p.getAcceptTypes().length > 0 && p.getAcceptTypes()[0].startsWith("image") ? "image/*" : "*/*"), ABRIR); }
                 catch (Exception e) { archivo = null; return false; }
                 return true;
             }
@@ -123,6 +125,22 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void compartir(String t) {
             runOnUiThread(() -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, t), null)));
         }
+        /** Solo en Mi Familia: arranca o detiene el servicio que recibe mensajes. */
+        @JavascriptInterface public void chat(String json) {
+            runOnUiThread(() -> {
+                if (!"chat".equals(BuildConfig.FLAVOR)) return;
+                if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != 0)
+                    requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 3);
+                startForegroundService(new Intent().setClassName(MainActivity.this, "mx.misapps.Chat").putExtra("conf", json));
+            });
+        }
+        @JavascriptInterface public boolean chatListo() { return getSharedPreferences("chat", MODE_PRIVATE).getBoolean("listo", false); }
+        @JavascriptInterface public void bateria() {
+            runOnUiThread(() -> {
+                try { startActivity(new Intent("android.settings.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS", Uri.parse("package:" + getPackageName()))); }
+                catch (Exception e) { aviso("Búscalo en Ajustes, Batería, Mi Familia: sin restricciones."); }
+            });
+        }
         @JavascriptInterface public void nube(String json) { runOnUiThread(() -> Nube.poner(MainActivity.this, json)); }
         @JavascriptInterface public void hablar(String t) { runOnUiThread(() -> decir(t)); }
         @JavascriptInterface public void recordatorios(String json) {
@@ -169,10 +187,12 @@ public class MainActivity extends Activity {
     }
 
     @Override public void onBackPressed() {
-        web.evaluateJavascript("(()=>{const d=document.querySelector('dialog[open]');if(d)d.close();return !!d})()", v -> { if (!"true".equals(v)) finish(); });
+        web.evaluateJavascript("(()=>{const d=document.querySelector('dialog[open]');if(d){d.close();return true}return !!(window.atras&&window.atras())})()", v -> { if (!"true".equals(v)) finish(); });
     }
 
-    @Override protected void onStop() { if (voz != null) voz.stop(); super.onStop(); }
+    @Override protected void onStart() { super.onStart(); enPantalla = true; }
+
+    @Override protected void onStop() { enPantalla = false; if (voz != null) voz.stop(); super.onStop(); }
 
     @Override protected void onDestroy() { if (voz != null) voz.shutdown(); web.destroy(); super.onDestroy(); }
 }
