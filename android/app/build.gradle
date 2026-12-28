@@ -15,10 +15,15 @@ android {
             applicationId "mx.cuandopago.app"
             buildConfigField "String", "ACTUAL", '"https://github.com/jp7731815-prog/music-offline/releases/download/tarjetas/index.html"'
         }
+        salon {
+            applicationId "mx.misalon.app"
+            buildConfigField "String", "ACTUAL", '"https://github.com/jp7731815-prog/music-offline/releases/download/salon/index.html"'
+        }
     }
     // La pantalla de cada app es el index.html de su carpeta
     sourceSets {
         antojitos { assets.srcDirs = ["../../antojitos"] }
+        salon { assets.srcDirs = ["../../salon"] }
         tarjetas { assets.srcDirs = ["../../tarjetas"] }
     }
     signingConfigs {

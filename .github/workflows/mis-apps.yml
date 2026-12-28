@@ -25,6 +25,7 @@ jobs:
           mkdir apk
           cp android/app/build/outputs/apk/antojitos/release/*.apk apk/AntojitosMelissa.apk
           cp android/app/build/outputs/apk/tarjetas/release/*.apk apk/Zilka.apk
+          cp android/app/build/outputs/apk/salon/release/*.apk apk/MiSalon.apk
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: apk }
   probar:
@@ -60,4 +61,5 @@ jobs:
           .github/publicar.sh antojitos "Antojitos Melissa" antojitos/index.html
           .github/publicar.sh tarjetas "Zilka" apk/Zilka.apk
           .github/publicar.sh tarjetas "Zilka" tarjetas/index.html
-          gh release delete-asset tarjetas CuandoPago.apk --yes || true
+          .github/publicar.sh salon "Mi Salón" apk/MiSalon.apk
+          .github/publicar.sh salon "Mi Salón" salon/index.html

@@ -121,7 +121,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void guardar(String nombre, String datos) {
             runOnUiThread(() -> {
                 respaldo = datos;
-                try { startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("application/json").putExtra(Intent.EXTRA_TITLE, nombre), GUARDAR); }
+                try { startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(nombre.endsWith(".csv") ? "text/csv" : "application/json").putExtra(Intent.EXTRA_TITLE, nombre), GUARDAR); }
                 catch (Exception e) { aviso("Este celular no deja guardar archivos."); }
             });
         }
@@ -134,8 +134,8 @@ public class MainActivity extends Activity {
         if (q == ABRIR && archivo != null) { archivo.onReceiveValue(u == null ? null : new Uri[]{u}); archivo = null; }
         if (q == GUARDAR && u != null) {
             if (respaldo == null) { aviso("No se guardó. Inténtalo otra vez."); return; }
-            try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(respaldo.getBytes(StandardCharsets.UTF_8)); aviso("Respaldo guardado."); }
-            catch (Exception e) { aviso("No se pudo guardar el respaldo."); }
+            try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(respaldo.getBytes(StandardCharsets.UTF_8)); aviso("Archivo guardado."); }
+            catch (Exception e) { aviso("No se pudo guardar el archivo."); }
         }
     }
 
