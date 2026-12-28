@@ -5,6 +5,10 @@
 | Antojitos Melissa | [AntojitosMelissa.apk](https://github.com/jp7731815-prog/music-offline/releases/download/antojitos/AntojitosMelissa.apk) | [antojitos/index.html](https://github.com/jp7731815-prog/music-offline/edit/mis-apps/antojitos/index.html) |
 | Zilka | [Zilka.apk](https://github.com/jp7731815-prog/music-offline/releases/download/tarjetas/Zilka.apk) | [tarjetas/index.html](https://github.com/jp7731815-prog/music-offline/edit/mis-apps/tarjetas/index.html) |
 | Mi Salón | [MiSalon.apk](https://github.com/jp7731815-prog/music-offline/releases/download/salon/MiSalon.apk) | [salon/index.html](https://github.com/jp7731815-prog/music-offline/edit/mis-apps/salon/index.html) |
+| Mi Servicio | [MiServicio.apk](https://github.com/jp7731815-prog/music-offline/releases/download/iglesia/MiServicio.apk) | [iglesia/index.html](https://github.com/jp7731815-prog/music-offline/edit/mis-apps/iglesia/index.html) |
+| Trivias | [Trivias.apk](https://github.com/jp7731815-prog/music-offline/releases/download/trivias/Trivias.apk) | [trivias/index.html](https://github.com/jp7731815-prog/music-offline/edit/mis-apps/trivias/index.html) |
+| Animalitos | [Animalitos.apk](https://github.com/jp7731815-prog/music-offline/releases/download/animalitos/Animalitos.apk) | [animalitos/index.html](https://github.com/jp7731815-prog/music-offline/edit/mis-apps/animalitos/index.html) |
+| Juegos de Mesa | [JuegosDeMesa.apk](https://github.com/jp7731815-prog/music-offline/releases/download/juegos/JuegosDeMesa.apk) | [juegos/index.html](https://github.com/jp7731815-prog/music-offline/edit/mis-apps/juegos/index.html) |
 
 ## Cómo mandar una actualización
 

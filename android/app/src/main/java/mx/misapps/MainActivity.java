@@ -4,7 +4,9 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.speech.tts.TextToSpeech;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -25,6 +27,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.Locale;
 
 /** Muestra la pantalla (index.html) guardada en el celular y busca si hay una más nueva. */
 public class MainActivity extends Activity {
@@ -32,7 +35,9 @@ public class MainActivity extends Activity {
     private static final String CASA = "https://appassets.androidplatform.net/";
     private static final int GUARDAR = 1, ABRIR = 2;
     private WebView web;
-    private String respaldo;
+    private TextToSpeech voz;
+    private boolean vozLista;
+    private String respaldo, pendiente;
     private ValueCallback<Uri[]> archivo;
 
     @Override protected void onCreate(Bundle b) {
@@ -118,6 +123,14 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void compartir(String t) {
             runOnUiThread(() -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, t), null)));
         }
+        @JavascriptInterface public void hablar(String t) { runOnUiThread(() -> decir(t)); }
+        @JavascriptInterface public void recordatorios(String json) {
+            runOnUiThread(() -> {
+                Avisos.programar(MainActivity.this, json);
+                if (Build.VERSION.SDK_INT >= 33 && json.length() > 2 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != 0)
+                    requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 3);
+            });
+        }
         @JavascriptInterface public void guardar(String nombre, String datos) {
             runOnUiThread(() -> {
                 respaldo = datos;
@@ -125,6 +138,21 @@ public class MainActivity extends Activity {
                 catch (Exception e) { aviso("Este celular no deja guardar archivos."); }
             });
         }
+    }
+
+    /** Lee en voz alta. La primera vez prepara la voz y guarda lo último que se pidió. */
+    private void decir(String t) {
+        if (voz == null) {
+            pendiente = t;
+            voz = new TextToSpeech(this, e -> runOnUiThread(() -> {
+                if (e != TextToSpeech.SUCCESS || voz == null) return;
+                if (voz.setLanguage(new Locale("es", "MX")) < 0) voz.setLanguage(new Locale("es"));
+                voz.setSpeechRate(0.9f);
+                vozLista = true;
+                if (pendiente != null) decir(pendiente);
+            }));
+        } else if (!vozLista) pendiente = t;
+        else { pendiente = null; voz.speak(t, TextToSpeech.QUEUE_FLUSH, null, "voz"); }
     }
 
     private void aviso(String t) { Toast.makeText(this, t, Toast.LENGTH_LONG).show(); }
@@ -143,5 +171,7 @@ public class MainActivity extends Activity {
         web.evaluateJavascript("(()=>{const d=document.querySelector('dialog[open]');if(d)d.close();return !!d})()", v -> { if (!"true".equals(v)) finish(); });
     }
 
-    @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
+    @Override protected void onStop() { if (voz != null) voz.stop(); super.onStop(); }
+
+    @Override protected void onDestroy() { if (voz != null) voz.shutdown(); web.destroy(); super.onDestroy(); }
 }

@@ -15,6 +15,22 @@ android {
             applicationId "mx.cuandopago.app"
             buildConfigField "String", "ACTUAL", '"https://github.com/jp7731815-prog/music-offline/releases/download/tarjetas/index.html"'
         }
+        iglesia {
+            applicationId "mx.miservicio.app"
+            buildConfigField "String", "ACTUAL", '"https://github.com/jp7731815-prog/music-offline/releases/download/iglesia/index.html"'
+        }
+        trivias {
+            applicationId "mx.trivias.app"
+            buildConfigField "String", "ACTUAL", '"https://github.com/jp7731815-prog/music-offline/releases/download/trivias/index.html"'
+        }
+        animalitos {
+            applicationId "mx.animalitos.app"
+            buildConfigField "String", "ACTUAL", '"https://github.com/jp7731815-prog/music-offline/releases/download/animalitos/index.html"'
+        }
+        juegos {
+            applicationId "mx.juegosdemesa.app"
+            buildConfigField "String", "ACTUAL", '"https://github.com/jp7731815-prog/music-offline/releases/download/juegos/index.html"'
+        }
         salon {
             applicationId "mx.misalon.app"
             buildConfigField "String", "ACTUAL", '"https://github.com/jp7731815-prog/music-offline/releases/download/salon/index.html"'
@@ -23,6 +39,10 @@ android {
     // La pantalla de cada app es el index.html de su carpeta
     sourceSets {
         antojitos { assets.srcDirs = ["../../antojitos"] }
+        iglesia { assets.srcDirs = ["../../iglesia"] }
+        trivias { assets.srcDirs = ["../../trivias"] }
+        animalitos { assets.srcDirs = ["../../animalitos"] }
+        juegos { assets.srcDirs = ["../../juegos"] }
         salon { assets.srcDirs = ["../../salon"] }
         tarjetas { assets.srcDirs = ["../../tarjetas"] }
     }

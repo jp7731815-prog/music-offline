@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8">
+<title>Mi Servicio</title>
+<meta name="claude:search" content="Rol de servicios para la iglesia. El encargado agrega quién sirve, qué día y a qué hora, y manda el rol; cada hermano lo recibe y le llegan recordatorios.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@600;800&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#2b1733;--soft:#f2e6f7;--main:#5b2a6e;--deep:#5b2a6e;--line:#dcc3e6;--acc:#f2b632;--mal:#b3261e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1120;--ink:#f6ecfa;--soft:#35213f;--main:#76408c;--deep:#dbaaf0;--line:#553864;--acc:#f2b632;--mal:#ff9a90}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1120;--ink:#f6ecfa;--soft:#35213f;--main:#76408c;--deep:#dbaaf0;--line:#553864;--acc:#f2b632;--mal:#ff9a90}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 17px/1.4 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+main,header>div{max-width:760px;margin:auto;padding-inline:16px}
+header{background:var(--main);color:#fff;padding-block:16px}header>div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1,h2,.n{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0}h1{font-size:32px}h2{font-size:24px;margin:24px 0 12px}p{margin:8px 0}
+button,input,select,textarea{font:inherit;color:inherit;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:8px 12px}
+button{cursor:pointer;font-weight:800;touch-action:manipulation}button:disabled{opacity:.45}input,select,textarea{width:100%}label{display:block;margin-bottom:12px;font-weight:800}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.go{background:var(--main);border-color:var(--main);color:#fff;width:100%}.w{width:100%;margin-top:8px}.mini{min-height:44px;font-size:15px;padding:4px 12px}.small{font-size:15px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.box{background:var(--soft);border-radius:16px;padding:18px;margin:14px 0}.box .n{font-size:30px;color:var(--deep);overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}.row>div:first-child{flex:1 1 150px;overflow-wrap:anywhere}.row b{font-weight:800;white-space:nowrap}
+.mal{color:var(--mal);font-weight:800}
+dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);width:min(460px,calc(100% - 24px));padding:20px;max-height:92vh;overflow:auto}dialog::backdrop{background:#000a}dialog h2{margin-top:0}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:2px solid var(--line);display:flex;justify-content:center;gap:2px;padding:6px 4px;z-index:2}nav button{flex:0 1 180px;border:0;padding:1px;font-size:15px}nav .on{background:var(--soft);color:var(--deep)}
+#toast{position:fixed;left:16px;right:16px;bottom:80px;max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:3}#toast button{color:var(--ink);flex:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.dia{border-radius:16px;background:var(--soft);padding:14px 16px;margin:12px 0}.dia h3{margin:0 0 4px;font:600 20px Fredoka,sans-serif;color:var(--deep)}.dia .row:last-child{border:0}.mio{background:var(--acc);color:#2b1733;border-radius:10px;padding-inline:10px}
+</style></head><body>
+<header><div><h1 id="ig">Mi Servicio</h1></div></header>
+<main><section id="s-rol"><div id="rol"></div></section><section id="s-avi" hidden><h2>Avisos</h2><div id="avi"></div></section><section id="s-aju" hidden><div id="aju"></div></section></main>
+<nav><button data-t="rol">Rol</button><button data-t="avi">Avisos</button><button data-t="aju">Ajustes</button></nav>
+<input type="file" id="fi" accept=".json,application/json,text/plain" hidden>
+<div id="toast" role="status" hidden><span id="tt"></span><button class="mini" id="undo">Deshacer</button></div>
+<dialog id="dg"><form id="fo"><h2 id="dt"></h2><div id="dc"></div><p id="de" class="mal" role="alert"></p><button class="go" id="dk">Guardar</button><button type="button" class="w" id="dn">Regresar</button></form></dialog>
+<script>
+{
+const K='miservicio1'; // nombre con el que se guardan los datos: no lo cambies
+const INICIO={ini:0,jefe:0,ig:'',s:[],a:[],yo:'',dia:1,hr:2,ver:0};
+// ---- Herramientas ----
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T=window.Telefono;let S={...INICIO},ok=true;
+try{S={...INICIO,...JSON.parse(localStorage.getItem(K)||'{}')}}catch(e){ok=false}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){ok=false}};
+let last,timer;const toast=(m,u)=>{$('tt').textContent=m;last=u;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,5000)};
+$('undo').onclick=()=>{$('toast').hidden=true;last&&last()};
+const azar=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n,uno=a=>a[azar(a.length)],revuelve=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=azar(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const habla=t=>{if(T?.hablar)return T.hablar(t);try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-MX';u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+const manda=async t=>{if(T)return T.compartir(t);try{await navigator.clipboard.writeText(t);toast('Copiado.')}catch(e){toast('No se pudo copiar en este celular.')}};
+// Ventana para pedir datos. campos: [id, etiqueta, tipo, valor, opciones]
+let listo;const pide=(tit,campos,cb,bot='Guardar')=>{listo=cb;$('dt').textContent=tit;$('de').textContent='';$('dk').textContent=bot;$('dc').innerHTML=campos.map(([i,l,t,v='',o])=>t==='txt'?`<p>${l}</p>`:`<label>${l}${t==='area'?`<textarea id="f-${i}" rows="5">${esc(v)}</textarea>`:t==='sel'?`<select id="f-${i}">${o.map(([a,b])=>`<option value="${esc(a)}"${String(a)===String(v)?' selected':''}>${esc(b)}</option>`).join('')}</select>`:`<input id="f-${i}" type="${t}" value="${esc(v)}" autocomplete="off" maxlength="200"${o?` list="l-${i}"`:''}>${o?`<datalist id="l-${i}">${o.map(x=>`<option>${esc(x)}`).join('')}</datalist>`:''}`}</label>`).join('');if(!$('dg').open)$('dg').showModal()};
+const val=i=>$('f-'+i).value.trim();
+$('fo').onsubmit=e=>{e.preventDefault();const m=listo();if(m)$('de').textContent=m;else $('dg').close()};$('dn').onclick=()=>$('dg').close();
+let tab;const ir=t=>{tab=t;document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='s-'+t);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));draw();scrollTo(0,0)};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>ir(b.dataset.t));
+
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),hoy=()=>key(new Date());
+const cu=(d,h='00:00')=>{const [y,m,n]=d.split('-').map(Number),[a,b]=h.split(':').map(Number);return new Date(y,m-1,n,a,b)};
+const lar=d=>{const x=cu(d).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});return x[0].toUpperCase()+x.slice(1)},hora=(d,h)=>cu(d,h).toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'});
+const TIPOS=['Predicación','Dirigir el culto','Alabanza','Oración','Escuela dominical','Ujier','Limpieza','Ofrenda','Sonido','Cocina'];
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const gente=p=>p.split(/,|\s+y\s+/).map(x=>x.trim()).filter(Boolean),todos=()=>[...new Map(S.s.flatMap(x=>gente(x.p)).map(n=>[norm(n),n])).values()].sort((a,b)=>a.localeCompare(b,'es'));
+const mio=x=>S.yo&&gente(x.p).some(n=>norm(n)===norm(S.yo)),orden=()=>S.s.sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h));
+const id=()=>Date.now().toString(36)+azar(1e6).toString(36);
+// ---- Recordatorios del celular ----
+const programar=(L=[])=>{for(const x of S.s.filter(mio)){const f=cu(x.d,x.h).getTime(),t='Te toca: '+x.t,q=lar(x.d)+' a las '+hora(x.d,x.h)+(x.n?' '+x.n:'');if(+S.dia){const a=cu(x.d,'19:00');a.setDate(a.getDate()-S.dia);L.push([a.getTime(),t,q])}if(+S.hr)L.push([f-S.hr*36e5,t,q])}T?.recordatorios?.(JSON.stringify(L.filter(l=>l[0]>Date.now()).sort((a,b)=>a[0]-b[0]).slice(0,100)))};
+const listo2=()=>{orden();save();programar();draw()};
+// ---- Mandar y recibir el rol: va escrito dentro del mensaje ----
+const chk=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)};
+const codigo=()=>{const j=JSON.stringify({v:Date.now(),i:S.ig,s:S.s.filter(x=>x.d>=hoy()).map(x=>[x.d,x.h,x.t,x.p,x.n]),a:S.a.map(x=>x.x)}),b=btoa(String.fromCharCode(...new TextEncoder().encode(j))).replace(/=+$/,'');return 'ROL1:'+b+':'+chk(b)};
+const lee=t=>{const m=t.match(/ROL1:([A-Za-z0-9+/\s]+):\s*([a-z0-9]+)/);if(!m)return null;const b=m[1].replace(/\s/g,'');if(chk(b)!==m[2])return null;try{const j=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))));if(!Array.isArray(j.s)||!j.s.every(x=>/^\d{4}-\d\d-\d\d$/.test(x[0])&&/^\d\d:\d\d$/.test(x[1])))return null;return j}catch(e){return null}};
+const texto=()=>{const D=new Map();S.s.filter(x=>x.d>=hoy()).forEach(x=>D.set(x.d,[...(D.get(x.d)||[]),x]));return (S.ig||'Rol de servicios')+'\n'+[...D].map(([d,L])=>'\n'+lar(d)+'\n'+L.map(x=>`- ${hora(d,x.h)} ${x.t}: ${x.p}${x.n?' ('+x.n+')':''}`).join('\n')).join('\n')};
+const recibir=()=>pide('Recibir el rol',[['x','Copia el mensaje completo que te mandaron y pégalo aquí','area']],()=>{const j=lee(val('x'));if(!j)return 'El mensaje está incompleto. Mantén presionado el mensaje, toca Copiar y pégalo completo.';if(j.v<S.ver)return 'Ese rol es más viejo que el que ya tienes.';
+ S.ig=j.i||'';S.s=j.s.map(x=>({id:id(),d:x[0],h:x[1],t:String(x[2]),p:String(x[3]),n:String(x[4]||'')}));S.a=(j.a||[]).map(x=>({id:id(),x:String(x)}));S.ver=j.v;S.ini=1;const e=todos().find(n=>norm(n)===norm(S.yo||'-'));S.yo=e||'';listo2();ir('rol');if(!e)setTimeout(quien,50);else toast('Rol actualizado. Tus recordatorios quedaron puestos.')},'Recibir');
+const quien=()=>pide('¿Quién eres?',[['q','Busca tu nombre para avisarte cuando te toque','sel',S.yo,[['','No estoy en la lista'],...todos().map(n=>[n,n])]]],()=>{S.yo=$('f-q').value;listo2();toast(S.yo?'Te vamos a avisar cuando te toque.':'Sin recordatorios.')});
+const editar=x=>pide(x?'Editar servicio':'Agregar servicio',[['t','¿Qué servicio?','text',x?.t||'',TIPOS],['p','¿A quién le toca?','text',x?.p||'',todos()],['d','¿Qué día?','date',x?.d||S.ud||hoy()],['h','¿A qué hora?','time',x?.h||S.uh||'10:00'],['n','Nota (opcional)','text',x?.n||'']],()=>{const r={id:x?.id||id(),t:val('t'),p:val('p'),d:val('d'),h:val('h'),n:val('n')};if(!r.t)return 'Escribe qué servicio es.';if(!gente(r.p).length)return 'Escribe a quién le toca.';if(!r.d||!r.h)return 'Pon el día y la hora.';
+ const c=S.s.find(y=>y.id!==r.id&&y.d===r.d&&gente(y.p).some(n=>gente(r.p).some(m=>norm(n)===norm(m)))),o=[...S.s];S.s=[...S.s.filter(y=>y.id!==r.id),r];S.ud=r.d;S.uh=r.h;listo2();toast(c?'Guardado. Ojo: ese día ya le toca '+c.t+'.':'Guardado. Falta mandar el rol.',()=>{S.s=o;listo2()})});
+const rotar=()=>pide('Repartir varias semanas',[['t','¿Qué servicio?','text','',TIPOS],['p','¿Quiénes se turnan? Uno por renglón, en orden','area'],['d','Primer día','date',hoy()],['h','Hora','time',S.uh||'10:00'],['c','¿Cada cuánto?','sel',7,[[7,'Cada semana'],[14,'Cada dos semanas']]],['v','¿Cuántas veces en total?','number',8]],()=>{const P=val('p').split('\n').map(x=>x.trim()).filter(Boolean),v=+val('v'),t=val('t');if(!t)return 'Escribe qué servicio es.';if(!P.length)return 'Escribe al menos un nombre.';if(!val('d')||!val('h'))return 'Pon el día y la hora.';if(!(v>=1&&v<=60))return 'Pon de 1 a 60 veces.';const o=[...S.s];for(let i=0;i<v;i++){const f=cu(val('d'));f.setDate(f.getDate()+i*val('c'));S.s.push({id:id(),t,p:P[i%P.length],d:key(f),h:val('h'),n:''})}listo2();toast('Se agregaron '+v+' servicios.',()=>{S.s=o;listo2()})},'Repartir');
+function draw(){
+ $('ig').textContent=S.ig||'Mi Servicio';
+ if(!S.ini){$('rol').innerHTML='<div class="box"><div class="n">¿Cómo la vas a usar?</div><p>Lo puedes cambiar después en Ajustes.</p><button class="go" data-a="jefe">Yo hago el rol</button><button class="w" data-a="recibir">Me mandaron el rol</button></div>'}
+ else{const D=new Map(),F=S.s.filter(x=>x.d>=hoy());F.forEach(x=>D.set(x.d,[...(D.get(x.d)||[]),x]));const m=F.find(mio);
+ $('rol').innerHTML=(m?`<div class="box"><span>${esc(S.yo)}, te toca</span><div class="n">${esc(m.t)}</div><p>${esc(lar(m.d))} a las ${hora(m.d,m.h)}${m.n?'<br>'+esc(m.n):''}</p></div>`:'')+(S.jefe?'<div class="dos"><button class="go" data-a="nuevo">Agregar servicio</button><button data-a="rotar">Repartir varias semanas</button></div><button class="go" data-a="mandar"'+(F.length?'':' disabled')+'>Mandar el rol a todos</button>':'<button class="go" style="margin-top:14px" data-a="recibir">Recibir un rol nuevo</button>')+([...D].map(([d,L])=>`<div class="dia"><h3>${esc(lar(d))}</h3>${L.map(x=>`<div class="row${mio(x)?' mio':''}"><div>${esc(x.p)}<br><span class="small">${hora(d,x.h)}, ${esc(x.t)}${x.n?'. '+esc(x.n):''}</span></div>${S.jefe?`<span><button class="mini" data-a="avisar" data-i="${x.id}">Avisarle</button> <button class="mini" data-a="editar" data-i="${x.id}">Editar</button> <button class="mini" data-a="quitar" data-i="${x.id}">Quitar</button></span>`:''}</div>`).join('')}</div>`).join('')||'<p>Todavía no hay servicios próximos.</p>')}
+ $('avi').innerHTML=(S.jefe?'<button class="go" data-a="aviso">Agregar aviso</button>':'')+(S.a.map(x=>`<div class="row"><div>${esc(x.x)}</div>${S.jefe?`<button class="mini" data-a="qa" data-i="${x.id}">Quitar</button>`:''}</div>`).join('')||'<p>No hay avisos.</p>')+(S.jefe?'<p class="small">Los avisos se mandan junto con el rol.</p>':'');
+ $('aju').innerHTML=`<h2>Mis recordatorios</h2><p>${S.yo?'Le avisamos a <strong>'+esc(S.yo)+'</strong>.':'Dinos quién eres para avisarte cuando te toque.'}</p><button class="go" data-a="quien"${todos().length?'':' disabled'}>${S.yo?'Cambiar nombre':'Elegir mi nombre'}</button><label style="margin-top:14px">Aviso de días antes, a las 7 de la noche<select id="dia">${[[0,'No avisar'],[1,'Un día antes'],[2,'Dos días antes'],[3,'Tres días antes'],[7,'Una semana antes']].map(o=>`<option value="${o[0]}"${o[0]==S.dia?' selected':''}>${o[1]}</option>`).join('')}</select></label><label>Aviso del mismo día<select id="hr">${[[0,'No avisar'],[1,'Una hora antes'],[2,'Dos horas antes'],[4,'Cuatro horas antes']].map(o=>`<option value="${o[0]}"${o[0]==S.hr?' selected':''}>${o[1]}</option>`).join('')}</select></label>${T?.recordatorios?'<button class="w" style="margin-top:0" data-a="probar">Probar un recordatorio</button>':'<p class="small">Los recordatorios solo funcionan en la app instalada.</p>'}<h2>Uso</h2><button class="w" data-a="modo">${S.jefe?'Ya no voy a hacer el rol':'Yo hago el rol'}</button>${S.jefe?'<button class="w" data-a="nombre">Nombre de la iglesia</button><button class="w" data-a="recibir">Recibir el rol de otra persona</button>':''}${T&&S.jefe?'<h2>Respaldo</h2><div class="dos"><button data-a="resp">Guardar respaldo</button><button data-a="rec">Recuperar</button></div>':''}<p class="small">${ok?'Todo se guarda en este celular.':'Ojo: este navegador no está dejando guardar.'}</p>`}
+const nombre=()=>pide('Nombre de la iglesia',[['i','¿Cómo se llama?','text',S.ig]],()=>{S.ig=val('i');listo2()});
+const A={jefe(){S.ini=1;S.jefe=1;save();draw();nombre()},recibir(){if(S.jefe&&S.s.length)return pide('¿Reemplazar tu rol?',[['z','El rol que recibas va a sustituir el que tienes en este celular.','txt']],()=>{setTimeout(recibir,50)},'Continuar');recibir()},nuevo:()=>editar(),rotar,quien,nombre,
+ mandar(){manda(texto()+'\n\nPara que la app te avise: copia este mensaje completo, abre Mi Servicio y toca Recibir.\n\n'+codigo())},
+ avisar(i){const x=S.s.find(x=>x.id===i);manda(`Dios te bendiga, ${x.p}. Te recordamos que te toca: ${x.t}, el ${lar(x.d).toLowerCase()} a las ${hora(x.d,x.h)}${x.n?' '+x.n+'.':''}`)},
+ editar:i=>editar(S.s.find(x=>x.id===i)),quitar(i){const o=[...S.s];S.s=S.s.filter(x=>x.id!==i);listo2();toast('Se quitó.',()=>{S.s=o;listo2()})},
+ aviso:()=>pide('Agregar aviso',[['x','Aviso','area']],()=>{if(!val('x'))return 'Escribe el aviso.';S.a.unshift({id:id(),x:val('x')});save();draw()}),qa(i){const o=S.a;S.a=S.a.filter(x=>x.id!==i);save();draw();toast('Se quitó.',()=>{S.a=o;save();draw()})},
+ modo(){S.jefe=S.jefe?0:1;S.ini=1;save();draw()},probar(){programar([[Date.now()+5000,'Prueba de Mi Servicio','Así te vamos a avisar cuando te toque.']]);toast('Espera un momento: puede tardar hasta un minuto.')},
+ resp(){T.guardar('Mi-Servicio-respaldo-'+hoy()+'.json',JSON.stringify({app:K,S}))},rec(){$('fi').click()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.i)});
+$('aju').addEventListener('change',e=>{if(e.target.id==='dia'||e.target.id==='hr'){S[e.target.id]=+e.target.value;save();programar()}});
+$('fi').onchange=async()=>{const f=$('fi').files[0];$('fi').value='';if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!==K)throw 0;S={...INICIO,...j.S};listo2();toast('Respaldo recuperado.')}catch(e){toast('Ese archivo no es un respaldo de esta app.')}};
+document.addEventListener('visibilitychange',()=>document.hidden||draw());ir('rol');programar();
+document.documentElement.dataset.listo='1'; // la revisión de GitHub busca esto: no lo borres
+}
+</script></body></html>

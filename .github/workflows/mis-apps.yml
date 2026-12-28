@@ -26,6 +26,10 @@ jobs:
           cp android/app/build/outputs/apk/antojitos/release/*.apk apk/AntojitosMelissa.apk
           cp android/app/build/outputs/apk/tarjetas/release/*.apk apk/Zilka.apk
           cp android/app/build/outputs/apk/salon/release/*.apk apk/MiSalon.apk
+          cp android/app/build/outputs/apk/iglesia/release/*.apk apk/MiServicio.apk
+          cp android/app/build/outputs/apk/trivias/release/*.apk apk/Trivias.apk
+          cp android/app/build/outputs/apk/animalitos/release/*.apk apk/Animalitos.apk
+          cp android/app/build/outputs/apk/juegos/release/*.apk apk/JuegosDeMesa.apk
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: apk }
   probar:
@@ -63,3 +67,11 @@ jobs:
           .github/publicar.sh tarjetas "Zilka" tarjetas/index.html
           .github/publicar.sh salon "Mi Salón" apk/MiSalon.apk
           .github/publicar.sh salon "Mi Salón" salon/index.html
+          .github/publicar.sh iglesia "Mi Servicio" apk/MiServicio.apk
+          .github/publicar.sh iglesia "Mi Servicio" iglesia/index.html
+          .github/publicar.sh trivias "Trivias" apk/Trivias.apk
+          .github/publicar.sh trivias "Trivias" trivias/index.html
+          .github/publicar.sh animalitos "Animalitos" apk/Animalitos.apk
+          .github/publicar.sh animalitos "Animalitos" animalitos/index.html
+          .github/publicar.sh juegos "Juegos de Mesa" apk/JuegosDeMesa.apk
+          .github/publicar.sh juegos "Juegos de Mesa" juegos/index.html

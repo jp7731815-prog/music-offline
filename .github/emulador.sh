@@ -18,6 +18,26 @@ prueba(){
 prueba apk/AntojitosMelissa.apk mx.antojitosmelissa.app antojitos
 prueba apk/Zilka.apk mx.cuandopago.app tarjetas
 prueba apk/MiSalon.apk mx.misalon.app salon
+prueba apk/MiServicio.apk mx.miservicio.app iglesia
+prueba apk/Trivias.apk mx.trivias.app trivias
+prueba apk/Animalitos.apk mx.animalitos.app animalitos
+prueba apk/JuegosDeMesa.apk mx.juegosdemesa.app juegos
+
+# ¿Llega el recordatorio de Mi Servicio? Se le deja uno para dentro de 20 segundos y se simula reiniciar el celular
+A=mx.miservicio.app
+adb root; sleep 5; adb wait-for-device
+adb shell pm grant $A android.permission.POST_NOTIFICATIONS
+adb shell am force-stop $A
+U=$(adb shell stat -c %u /data/data/$A | tr -d '\r')
+M=$(( ($(adb shell date +%s | tr -d '\r') + 20) * 1000 ))
+printf '<?xml version="1.0" encoding="utf-8" standalone="yes" ?>\n<map><string name="lista">[[%s,&quot;Te toca: Alabanza&quot;,&quot;Domingo a las 10&quot;]]</string></map>' "$M" > avisos.xml
+adb push avisos.xml /data/data/$A/shared_prefs/avisos.xml; adb shell chown $U:$U /data/data/$A/shared_prefs/avisos.xml; adb shell restorecon /data/data/$A/shared_prefs/avisos.xml
+adb shell am broadcast -a android.intent.action.BOOT_COMPLETED --include-stopped-packages -n $A/mx.misapps.Avisos > salida/aviso.txt 2>&1
+adb shell dumpsys alarm | grep -m3 "$A" >> salida/aviso.txt
+adb shell input keyevent HOME; sleep 100
+adb shell dumpsys notification --noredact | grep -E "Te toca: Alabanza" | head -3 >> salida/aviso.txt
+adb shell cmd statusbar expand-notifications; sleep 3; adb exec-out screencap -p > salida/aviso.png
+grep -q "Te toca: Alabanza" salida/aviso.txt || mal=1
 # ¿Bajó la pantalla publicada? (solo hay algo que bajar si es distinta a la del APK)
 adb root; sleep 5; adb wait-for-device
 adb shell 'md5sum /data/data/mx.cuandopago.app/files/pantalla.html; cat /data/data/mx.cuandopago.app/shared_prefs/app.xml' > salida/actualizacion.txt 2>&1
