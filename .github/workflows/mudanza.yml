@@ -1,0 +1,33 @@
+name: Mudanza
+on:
+  push:
+    branches: [mis-apps]
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+jobs:
+  mudar:
+    runs-on: ubuntu-latest
+    steps:
+      # Los enlaces viejos entregan la app nueva, y las ya instaladas muestran un aviso para cambiarse
+      - run: |
+          set -e
+          mudar(){ N=https://github.com/${GH_REPO%/*}/$2/releases/latest/download
+            rm -rf t && mkdir t && curl -fsSL -o t/$3.apk $N/$3.apk && curl -fsSL -o t/index.html $N/index.html
+            python3 - "$N/$3.apk" <<'P'
+          import sys
+          s=open('t/index.html').read()
+          assert s.count('</head><body>')==1
+          s=s.replace('</head><body>','</head><body><div style="background:#ffd23f;color:#17203f;padding:14px 16px;font:700 16px/1.4 system-ui">Esta app cambió de lugar. <a style="color:inherit" href="'+sys.argv[1]+'">Descarga la nueva</a> e instálala encima, sin borrar esta, para no perder tus datos.</div>')
+          open('t/index.html','w').write(s)
+          P
+            gh release upload $1 t/$3.apk t/index.html --clobber; }
+          mudar iglesia mi-servicio MiServicio
+          mudar trivias trivias Trivias
+          mudar chat mi-familia MiFamilia
+          mudar antojitos antojitos-melissa AntojitosMelissa
+          mudar salon mi-salon MiSalon
+          mudar animalitos animalitos Animalitos
+          mudar juegos juegos-de-mesa JuegosDeMesa
