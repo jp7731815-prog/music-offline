@@ -3,7 +3,7 @@
 | App | Descargar | Editar |
 |---|---|---|
 | Antojitos Melissa | [AntojitosMelissa.apk](https://github.com/jp7731815-prog/music-offline/releases/download/antojitos/AntojitosMelissa.apk) | [antojitos/index.html](https://github.com/jp7731815-prog/music-offline/edit/mis-apps/antojitos/index.html) |
-| ¿Cuándo pago? | [CuandoPago.apk](https://github.com/jp7731815-prog/music-offline/releases/download/tarjetas/CuandoPago.apk) | [tarjetas/index.html](https://github.com/jp7731815-prog/music-offline/edit/mis-apps/tarjetas/index.html) |
+| Zilka | [Zilka.apk](https://github.com/jp7731815-prog/music-offline/releases/download/tarjetas/Zilka.apk) | [tarjetas/index.html](https://github.com/jp7731815-prog/music-offline/edit/mis-apps/tarjetas/index.html) |
 
 ## Cómo mandar una actualización
 

@@ -24,7 +24,7 @@ jobs:
       - run: |
           mkdir apk
           cp android/app/build/outputs/apk/antojitos/release/*.apk apk/AntojitosMelissa.apk
-          cp android/app/build/outputs/apk/tarjetas/release/*.apk apk/CuandoPago.apk
+          cp android/app/build/outputs/apk/tarjetas/release/*.apk apk/Zilka.apk
       - uses: actions/upload-artifact@v4
         with: { name: apk, path: apk }
   probar:
@@ -58,5 +58,6 @@ jobs:
       - run: |
           .github/publicar.sh antojitos "Antojitos Melissa" apk/AntojitosMelissa.apk
           .github/publicar.sh antojitos "Antojitos Melissa" antojitos/index.html
-          .github/publicar.sh tarjetas "¿Cuándo pago?" apk/CuandoPago.apk
-          .github/publicar.sh tarjetas "¿Cuándo pago?" tarjetas/index.html
+          .github/publicar.sh tarjetas "Zilka" apk/Zilka.apk
+          .github/publicar.sh tarjetas "Zilka" tarjetas/index.html
+          gh release delete-asset tarjetas CuandoPago.apk --yes || true

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es-MX"><head><meta charset="utf-8">
-<title>¿Cuándo pago?</title>
+<title>Zilka</title>
 <meta name="claude:search" content="Calculadora y agenda de tarjetas de crédito para México. Dice en qué corte entra una compra, cuál es la fecha límite y cuántos días faltan; registra compras, meses sin intereses y pagos, calcula préstamos y compara planes para salir de deudas. Diseño verde azulado con letra grande. También: fecha de corte, fecha límite de pago, control de deudas.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&display=swap" media="print" onload="this.media='all'">
@@ -30,7 +30,7 @@ nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:2px solid var(
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><div><h1>¿Cuándo pago?</h1></div></header>
+<header><div><h1>Zilka</h1><p style="margin:4px 0 0">Sabe cuándo te toca pagar</p></div></header>
 <main>
 <section id="s-ini"><div id="ini"></div></section>
 <section id="s-cua" hidden><h2>Si compro ese día, ¿cuándo pago?</h2>
@@ -162,7 +162,7 @@ $('undo').onclick=()=>{$('toast').hidden=true;last&&last()};
 $('s-cua').addEventListener('input',e=>{if(e.target.id==='qt')$('qt').dataset.v=$('qt').value?'':'1';cuando()});$('s-pre').addEventListener('input',prestamo);
 $('lm').value=cfg().lm||'';$('lm').oninput=plan;$('lm').onchange=()=>put({...cfg(),lm:num($('lm').value)});
 // ---- Respaldo (solo en la app instalada) ----
-$('rg').onclick=()=>Telefono.guardar('Cuando-pago-respaldo-'+hoy()+'.json',JSON.stringify({app:K,R}));$('rr').onclick=()=>$('fi').click();
+$('rg').onclick=()=>Telefono.guardar('Zilka-respaldo-'+hoy()+'.json',JSON.stringify({app:K,R}));$('rr').onclick=()=>$('fi').click();
 $('fi').onchange=async()=>{const f=$('fi').files[0];$('fi').value='';if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!==K)throw 0;const a=R;R={...R};for(const r of Object.values(j.R))if(!R[r.id]||R[r.id].u<r.u||R[r.id].x)R[r.id]=r;keep();draw();toast('Respaldo recuperado.',()=>{R=a;keep();draw()})}catch(e){toast('Ese archivo no es un respaldo de esta app.')}};
 document.addEventListener('visibilitychange',()=>document.hidden||draw());
 draw();prestamo();
