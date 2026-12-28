@@ -46,6 +46,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -77,7 +78,7 @@ class MainActivity : ComponentActivity() {
                     surfaceVariant = Panel, onSurfaceVariant = Suave, surfaceContainer = Panel, surfaceContainerHigh = Panel, surfaceContainerHighest = Panel,
                     secondaryContainer = Morado.copy(alpha = .28f), onSecondaryContainer = Color.White, error = Color(0xFFFF8A8A),
                 )
-            ) { Root(vm) }
+            ) { CompositionLocalProvider(LocalContentColor provides Color.White) { Root(vm) } }
         }
     }
 }
@@ -112,7 +113,7 @@ private fun Root(vm: Vm) {
 
     Box(Modifier.fillMaxSize().background(Negro)) {
         Scaffold(
-            containerColor = Color.Transparent,
+            containerColor = Color.Transparent, contentColor = Color.White,
             modifier = Modifier.background(Brush.verticalGradient(0f to Azul, .45f to Negro)),
             snackbarHost = { SnackbarHost(snack) },
             bottomBar = {
@@ -258,7 +259,8 @@ private fun Home(vm: Vm, onAdd: (Song) -> Unit) = LazyColumn(Modifier.fillMaxSiz
 @Composable
 private fun Search(vm: Vm, onAdd: (Song) -> Unit) {
     val focus = LocalFocusManager.current
-    val go = { focus.clearFocus(); vm.search() }
+    val keyboard = LocalSoftwareKeyboardController.current
+    val go = { focus.clearFocus(); keyboard?.hide(); vm.search() }
     LazyColumn(Modifier.fillMaxSize().imePadding()) {
         item {
             Title("Buscar")

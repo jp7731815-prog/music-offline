@@ -22,9 +22,12 @@ adb shell input tap $((W/3)) $((H*42/100)); sleep 10; cap 2-sonando
 tap 'text="Descargas"'; sleep 2; cap 3-descargas
 tap 'text="Biblioteca"'; sleep 2; cap 4-biblioteca
 tap 'text="Buscar"'; sleep 2; tap 'text="Canción, artista'; sleep 1; adb shell input text guitarra; adb shell input keyevent 66; sleep 15; cap 5-buscar
-tap 'content-desc="Siguiente"'; sleep 4
-adb shell input tap $((W/3)) $((H*84/100)); sleep 3; cap 6-reproductor
-adb shell cmd statusbar expand-notifications; sleep 3; cap 7-notificacion; adb shell cmd statusbar collapse
+tap 'text="Biblioteca"'; sleep 2; tap 'text="Nueva lista"'; sleep 2; tap 'class="android.widget.EditText"'; sleep 1; adb shell input text Favoritas; sleep 1; tap 'text="Crear"'; sleep 2; cap 6-lista
+P=($(nav 'content-desc="Siguiente"')); adb shell input tap $((W/3)) ${P[1]}; sleep 3; cap 7-reproductor
+adb shell cmd statusbar expand-notifications; sleep 3; cap 8-notificacion; adb shell cmd statusbar collapse; sleep 1
+adb shell svc wifi disable; adb shell svc data disable; adb shell am force-stop mx.musicoffline.app; sleep 3
+adb shell am start -W -n mx.musicoffline.app/.MainActivity; sleep 12; cap 9-abierta-sin-internet
+tap 'text="Descargas"'; sleep 2; tap 'text="Reproducir"'; sleep 6; P=($(nav 'content-desc="Siguiente"')); adb shell input tap $((W/3)) ${P[1]}; sleep 3; cap 9b-sonando-sin-internet
 adb logcat -d -s AndroidRuntime:E > salida/errores.txt
 grep -q "mx.musicoffline" salida/errores.txt && R=1
 adb shell pidof mx.musicoffline.app > salida/proceso.txt || R=1

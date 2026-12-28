@@ -27,7 +27,7 @@ object Archive {
         val words = text.lowercase().split(Regex("[^\\p{L}\\p{N}]+")).filter { it.isNotBlank() && it !in listOf("and", "or", "not") }.take(8)
         if (words.isEmpty()) return channelFlow { send(emptyList()) }
         val q = words.joinToString(" AND ")
-        return tracks("(title:($q) OR creator:($q)) AND $LIBRE", "", 14, 1, 8)
+        return tracks("(title:($q) OR creator:($q)) AND creator:[* TO *] AND $LIBRE", "downloads desc", 16, 1, 6)
     }
 
     fun genre(subject: String, page: Int): Flow<List<Song>> =
@@ -93,10 +93,11 @@ object Archive {
             val name = f.getString("name")
             val from = titles[key] ?: f
             val ms = duration(f.optString("length").ifBlank { from.optString("length") })
-            if (ms in 1 until 20_000) return@mapNotNull null
+            // Fuera efectos de sonido y grabaciones muy largas (mezclas, programas).
+            if (ms != 0L && ms !in 45_000..1_200_000) return@mapNotNull null
             Song(
                 id = "$id/$name",
-                title = from.text("title").ifBlank { f.text("title") }.ifBlank { clean(name) },
+                title = noNumber(from.text("title").ifBlank { f.text("title") }).ifBlank { clean(name) },
                 artist = from.text("artist").ifBlank { from.text("creator") }.ifBlank { artist },
                 album = album,
                 cover = "https://archive.org/services/img/" + Uri.encode(id),
@@ -106,6 +107,8 @@ object Archive {
             )
         }.take(max)
     }
+
+    private fun noNumber(s: String) = s.replace(Regex("^\\d{1,2}\\s*[.\\-)]\\s*"), "")
 
     private fun clean(name: String) = name.substringAfterLast('/').substringBeforeLast('.')
         .replace('_', ' ').replace(Regex("^\\d{1,3}[\\s.\\-]+"), "").trim().ifBlank { name }
