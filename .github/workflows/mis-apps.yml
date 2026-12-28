@@ -44,7 +44,7 @@ jobs:
           npm install --no-save --no-package-lock playwright-core firebase-tools
           set -o pipefail
           for n in 1 2 3 4; do npx firebase setup:emulators:firestore && break; sleep 10; done
-          npx firebase emulators:exec --only auth,firestore --project demo-mi-servicio "node .github/nube.mjs" 2>&1 | tee nube.log || {
+          npx firebase emulators:exec --only auth,firestore --project demo-mi-servicio "node .github/nube.mjs && node .github/trivia.mjs" 2>&1 | tee nube.log || {
             echo "::error title=nube::$(tail -c 3000 nube.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; exit 1; }
           echo "::notice title=nube::$(tail -c 3000 nube.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
   probar:
