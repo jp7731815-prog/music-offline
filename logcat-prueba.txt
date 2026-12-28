@@ -1,0 +1,10 @@
+--------- beginning of main
+12-28 03:33:38.431  5223  5259 I PRUEBA  : álbum enorme: 60 canciones
+12-28 03:33:40.205  5223  5259 I PRUEBA  : resultados de búsqueda: 61
+12-28 03:33:40.206  5223  5259 I PRUEBA  : elegida: Pista 2 / Intérprete desconocido / 62570 ms / http://creativecommons.org/publicdomain/zero/1.0/
+12-28 03:33:42.412  5223  5259 I PRUEBA  : descargada: 1001110 bytes
+12-28 03:33:47.526  5223  5259 I PRUEBA  : internet cortado
+12-28 03:33:58.956  5223  5259 I PRUEBA  : sonando sin internet en 5346 ms
+12-28 03:33:58.959  5223  5259 I PRUEBA  : notificaciones activas: 1
+12-28 03:34:23.018  5223  5259 I PRUEBA  : pantalla apagada: de 9402 a 29323 ms
+12-28 03:34:24.021  5223  5259 I PRUEBA  : TODO BIEN
