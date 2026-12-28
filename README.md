@@ -1,0 +1,18 @@
+# Mis apps
+
+| App | Descargar | Editar |
+|---|---|---|
+| Antojitos Melissa | [AntojitosMelissa.apk](https://github.com/jp7731815-prog/music-offline/releases/download/antojitos/AntojitosMelissa.apk) | [antojitos/index.html](https://github.com/jp7731815-prog/music-offline/edit/mis-apps/antojitos/index.html) |
+| ¿Cuándo pago? | [CuandoPago.apk](https://github.com/jp7731815-prog/music-offline/releases/download/tarjetas/CuandoPago.apk) | [tarjetas/index.html](https://github.com/jp7731815-prog/music-offline/edit/mis-apps/tarjetas/index.html) |
+
+## Cómo mandar una actualización
+
+1. Abre el enlace de Editar, haz el cambio y toca **Commit changes**.
+2. GitHub revisa que la pantalla abra, compila y prueba los APK en un Android. Si algo falla, no se manda nada.
+3. Al abrir la app con internet, los celulares bajan la pantalla nueva. Se ve al cerrar y volver a abrir.
+
+Los datos guardados no se borran. No cambies `comalito1`, `cuandopago1` ni la dirección `CASA`: con eso se encuentran los datos.
+
+Hay que instalar el APK otra vez solo si cambia la carpeta `android` (icono, nombre o permisos).
+
+`instalacion-directa.jks` es una llave pública, solo para instalar directo. Para Google Play hay que crear otra y guardarla en privado.

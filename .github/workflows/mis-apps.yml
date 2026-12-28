@@ -1,0 +1,62 @@
+name: Mis apps
+on:
+  push:
+    branches: [mis-apps]
+permissions:
+  contents: write
+concurrency:
+  group: mis-apps
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Revisar que las pantallas abran
+        run: .github/revisar.sh
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.9" }
+      - run: gradle -p android assembleRelease --stacktrace
+      - run: |
+          mkdir apk
+          cp android/app/build/outputs/apk/antojitos/release/*.apk apk/AntojitosMelissa.apk
+          cp android/app/build/outputs/apk/tarjetas/release/*.apk apk/CuandoPago.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: apk }
+  probar:
+    needs: compilar
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk, path: apk }
+      - name: Acelerar el emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: 34, arch: x86_64, target: google_apis, profile: pixel_4, disable-animations: true, script: bash .github/emulador.sh }
+      - name: Guardar capturas
+        if: always()
+        run: |
+          mkdir -p salida && cd salida && echo "${{ job.status }}" > estado.txt
+          git init -q && git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add -A && git commit -qm "Capturas de la prueba" && git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GH_REPO" HEAD:refs/heads/mis-apps-capturas
+  publicar:
+    needs: probar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk, path: apk }
+      - run: |
+          .github/publicar.sh antojitos "Antojitos Melissa" apk/AntojitosMelissa.apk
+          .github/publicar.sh antojitos "Antojitos Melissa" antojitos/index.html
+          .github/publicar.sh tarjetas "¿Cuándo pago?" apk/CuandoPago.apk
+          .github/publicar.sh tarjetas "¿Cuándo pago?" tarjetas/index.html

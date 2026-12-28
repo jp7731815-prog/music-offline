@@ -1,0 +1,31 @@
+plugins { id "com.android.application" }
+def numero = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+android {
+    namespace "mx.misapps"
+    compileSdk 35
+    defaultConfig { minSdk 26; targetSdk 35; versionCode numero; versionName "1.0.$numero" }
+    buildFeatures { buildConfig true }
+    flavorDimensions = ["app"]
+    productFlavors {
+        antojitos {
+            applicationId "mx.antojitosmelissa.app"
+            buildConfigField "String", "ACTUAL", '"https://github.com/jp7731815-prog/music-offline/releases/download/antojitos/index.html"'
+        }
+        tarjetas {
+            applicationId "mx.cuandopago.app"
+            buildConfigField "String", "ACTUAL", '"https://github.com/jp7731815-prog/music-offline/releases/download/tarjetas/index.html"'
+        }
+    }
+    // La pantalla de cada app es el index.html de su carpeta
+    sourceSets {
+        antojitos { assets.srcDirs = ["../../antojitos"] }
+        tarjetas { assets.srcDirs = ["../../tarjetas"] }
+    }
+    signingConfigs {
+        // Llave pública, solo para instalar directo. Para Google Play hay que crear otra y guardarla en privado.
+        directa { storeFile file("instalacion-directa.jks"); storePassword "misapps1"; keyAlias "misapps"; keyPassword "misapps1" }
+    }
+    buildTypes { release { signingConfig signingConfigs.directa } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false }
+}
