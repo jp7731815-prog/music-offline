@@ -42,7 +42,10 @@ jobs:
       - name: Mi Servicio contra una copia de Firebase
         run: |
           npm install --no-save --no-package-lock playwright-core firebase-tools
-          npx firebase emulators:exec --only auth,firestore --project demo-mi-servicio "node .github/nube.mjs"
+          set -o pipefail
+          npx firebase emulators:exec --only auth,firestore --project demo-mi-servicio "node .github/nube.mjs" 2>&1 | tee nube.log || {
+            echo "::error title=nube::$(tail -c 3000 nube.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; exit 1; }
+          echo "::notice title=nube::$(tail -c 3000 nube.log | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
   probar:
     needs: [compilar, nube]
     runs-on: ubuntu-latest
